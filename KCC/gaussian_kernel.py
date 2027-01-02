@@ -1,5 +1,5 @@
 import numpy as np
-
+from config import *
 
 def gaussian_kernel(x, y, sigma):
     """
@@ -24,5 +24,5 @@ def gaussian_kernel(x, y, sigma):
 if __name__ == "__main__":
     x = np.array([0, 1, 2, 0])
     y = np.array([1, 2, 0, 0])
-    kf = gaussian_kernel(x, y, sigma=1)
+    kf = gaussian_kernel(x, y, sigma=SIGMA)
     print(kf)

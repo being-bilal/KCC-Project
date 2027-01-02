@@ -1,0 +1,2 @@
+LAMBDA = 0.1
+SIGMA = 0.3
