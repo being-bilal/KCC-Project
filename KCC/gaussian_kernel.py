@@ -1,15 +1,17 @@
 import numpy as np
 from config import *
 
-def gaussian_kernel(x, y, sigma):
+def gaussian_kernel(xf, yf, sigma):
     """
     Calculate the Gaussian kernel vector.
-    x, y : input signals
+    xf, yf : Fourier-transformed input signals
     sigma : kernel bandwidth.
     """
 
-    xf = np.fft.fft(x)
-    yf = np.fft.fft(y)
+    xf = np.asarray(xf).squeeze()
+    yf = np.asarray(yf).squeeze()
+    if xf.ndim != 1 or yf.ndim != 1 or xf.shape != yf.shape:
+        raise ValueError("Expected equal-length single-channel Fourier vectors")
     N = xf.size
     xx = np.vdot(xf, xf).real / N
     yy = np.vdot(yf, yf).real / N
@@ -20,9 +22,3 @@ def gaussian_kernel(x, y, sigma):
     kf = np.exp(exponent)
 
     return kf
-
-if __name__ == "__main__":
-    x = np.array([0, 1, 2, 0])
-    y = np.array([1, 2, 0, 0])
-    kf = gaussian_kernel(x, y, sigma=SIGMA)
-    print(kf)

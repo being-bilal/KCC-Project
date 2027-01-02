@@ -4,9 +4,9 @@ from gaussian_kernel import gaussian_kernel
 
 def kcc(test, correlator):
 
-    test = np.asarray(test)
-    if test.ndim == 1:
-        test = test[:, None]
+    test = np.asarray(test).squeeze()
+    if test.ndim != 1 or test.shape != correlator["sample_fft"].shape:
+        raise ValueError("Test and reference must be equal-length single-channel signals")
 
     # Taking the FFT of the test signal and the correlator's sample
     test_fft = np.fft.fft(test, axis=0)

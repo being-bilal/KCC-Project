@@ -1,6 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.io import savemat
+from config import *
 
 # Signal parameters
 fs = 2_000_000       # Sampling frequency: 2 MHz
@@ -38,7 +39,7 @@ identical = reference.copy()
 
 shifted = np.roll(reference, 40)
 
-attenuated = 0.8 * reference
+attenuated = 0.6 * reference
 
 noisy = reference + 0.03 * rng.standard_normal(N)
 
@@ -70,8 +71,8 @@ savemat("synthetic_signals.mat", {
     "tests": tests,
     "time": t[:, None],
     "fs": fs,
-    "sigma": 0.3,
-    "lambda": 0.1
+    "sigma": SIGMA,
+    "lambda": LAMBDA
 })
 
 
